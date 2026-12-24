@@ -1,0 +1,40 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Django
+*.sqlite3
+staticfiles/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+
+# Market data - do not commit actual datasets
+data/raw/*
+data/processed/*
+data/historical/*
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/historical/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
