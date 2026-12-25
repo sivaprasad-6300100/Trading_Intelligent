@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
-import { getHealth } from "../services/api.js";
+import { getJson } from "../services/api.js";
 
 export default function Overview() {
   const [status, setStatus] = useState("Checking...");
+  const [stocks, setStocks] = useState(null);
 
   useEffect(() => {
-    getHealth()
-      .then((data) => setStatus(data.status))
+    getJson("health/")
+      .then((data) => setStatus(data[0].message))
       .catch(() => setStatus("Backend not reachable. Start the Django server, then reload."));
+    getJson("universe/")
+      .then((data) => setStocks(data.length))
+      .catch(() => {});
   }, []);
 
   return (
     <>
       <p role="status">{status}</p>
-      <p>No market data has been imported yet.</p>
+      {stocks !== null && <p>Stocks in the database: {stocks}</p>}
     </>
   );
 }
