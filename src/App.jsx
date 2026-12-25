@@ -1,3 +1,6 @@
+import Analysis from "./pages/Analysis.jsx";
+import Paper from "./pages/Paper.jsx";
+import Risk from "./pages/Risk.jsx";
 import { useEffect, useState } from "react";
 import DataTable from "./components/DataTable.jsx";
 import Layout from "./layouts/Layout.jsx";
@@ -7,6 +10,13 @@ import { getJson } from "./services/api.js";
 
 // Screens that have a backend API. "row" turns API data into table columns.
 const live = {
+  backtests: {
+    path: "backtests/",
+    columns: ["Run", "Horizon", "Trades", "Win rate %", "Average after costs %", "Worst trade %"],
+    row: (b) => ({ Run: b.run, Horizon: b.horizon, Trades: b.trades, "Win rate %": b.win ?? "-",
+      "Average after costs %": b.average ?? "-", "Worst trade %": b.worst ?? "-" }),
+    empty: "No backtest yet. Run run_backtest in the backend.",
+  },
   accuracy: {
     path: "predictions/",
     columns: ["Date", "Symbol", "Signal", "Close", "After 5 days %", "Result"],
@@ -72,6 +82,9 @@ export default function App() {
 
   let content = <DataTable columns={page.columns} empty={page.empty} />;
   if (page.id === "overview") content = <Overview />;
+  else if (page.id === "risk") content = <Risk />;
+  else if (page.id === "paper") content = <Paper />;
+  else if (page.id === "analysis") content = <Analysis />;
   else if (live[page.id]) content = <LiveTable key={page.id} {...live[page.id]} />;
 
   return (
