@@ -1,3 +1,4 @@
+import Accuracy from "./pages/Accuracy.jsx";
 import Analysis from "./pages/Analysis.jsx";
 import Paper from "./pages/Paper.jsx";
 import Risk from "./pages/Risk.jsx";
@@ -85,6 +86,7 @@ export default function App() {
   else if (page.id === "risk") content = <Risk />;
   else if (page.id === "paper") content = <Paper />;
   else if (page.id === "analysis") content = <Analysis />;
+  else if (page.id === "accuracy") content = <><Accuracy /><LiveTable {...live.accuracy} /></>;
   else if (live[page.id]) content = <LiveTable key={page.id} {...live[page.id]} />;
 
   return (
